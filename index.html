@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syllabook</title>
+<meta name="theme-color" content="#0a6c8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Syllabook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout idea: a bench of class cards, each showing the progress stored on this phone. */
+:root{--bg:#f2f5f8;--surface:#fff;--ink:#12202e;--muted:#566879;--line:#d3dce5;--accent:#0a6c8f;--accent-ink:#fff;--good:#17714a;--bad:#a8302a;--tag:#e3edf4;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1620;--surface:#16222f;--ink:#e8eef4;--muted:#9bacbc;--line:#27394a;--accent:#4cc3e6;--accent-ink:#06222c;--good:#62d493;--bad:#ff948a;--tag:#1e2e3d;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+body{padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)) 16px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}h1{font-size:34px}h2{font-size:21px}h3{font-size:20px}p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-family:var(--mono);font-size:12px;background:var(--tag);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--tag);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column}.stat b{font-family:var(--display);font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+a.btn,button.btn{width:100%;font:inherit;font-weight:600;text-align:center;text-decoration:none;display:block;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:13px 16px;border-radius:12px;cursor:pointer;min-height:48px}
+a.btn.primary,button.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{font:13px/1.3 var(--mono);color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:110px}
+.hint{border-style:dashed}
+.bar{height:8px;background:var(--tag);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ok{color:var(--good);font-weight:600}.err{color:var(--bad);font-weight:600}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Syllabus + textbook</p>
+    <h1>Syllabook</h1>
+    <p class="muted">One place for all your classes. Each class has lessons, checked practice, hands-on labs and a plan built from its syllabus and textbook. Everything saves on this phone and works offline.</p>
+  </header>
+  <div id="install" class="card hint" hidden>
+    <b>Put it on your Home Screen</b>
+    <p class="small muted">In Safari, tap the Share button, then &ldquo;Add to Home Screen.&rdquo; Open it from the icon after that, and study from the icon every time. Progress saved in a Safari tab does not carry over to the icon.</p>
+  </div>
+  <section id="classes" class="stack" style="display:flex;flex-direction:column;gap:14px" aria-label="Classes"></section>
+  <section class="card hint">
+    <h3>Add a class</h3>
+    <p class="small muted">Send Claude your syllabus and textbook for the class. Claude reads the schedule and the book, builds checked practice for it, and adds it here as a new card. You get it the next time you open the app with a connection.</p>
+  </section>
+  <details class="card">
+    <summary>Back up or restore my progress</summary>
+    <p class="small muted">Your progress lives only on this phone. Copy it now and then and keep it in Notes. To move to a new phone, paste it back here.</p>
+    <button class="btn" id="copy">Copy my progress</button>
+    <textarea id="box" aria-label="Progress backup text" placeholder="Paste a backup here to restore it"></textarea>
+    <button class="btn" id="restore">Restore from the text above</button>
+    <p id="msg" class="small" role="status"></p>
+  </details>
+  <p class="muted small" id="ver"></p>
+</main>
+<script>
+(async () => {
+  const $ = s => document.querySelector(s);
+  const el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const [x, v] of Object.entries(a)) x === 'class' ? e.className = v : e.setAttribute(x, v); e.append(...k.flat().filter(c => c != null).map(c => c.nodeType ? c : document.createTextNode(c))); return e; };
+  let courses = [];
+  try { courses = await (await fetch('courses.json')).json(); } catch (e) { $('#classes').append(el('p', {class: 'err'}, 'Could not load the class list. Connect once, then reopen.')); }
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+  const day = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const streak = days => { let n = 0; const d = new Date(); const has = x => (days || []).includes(day(x)); if (!has(d)) d.setDate(d.getDate() - 1); while (has(d)) { n++; d.setDate(d.getDate() - 1); } return n; };
+  if (!courses.length) $('#classes').append(el('section', {class: 'card'}, el('h2', {}, 'No classes yet'),
+    el('p', {class: 'small muted'}, 'Open this project in Claude, upload your syllabus and textbook for a class, and say \u201cadd this class.\u201d Claude builds the lessons, practice and plan, and a card for the class appears here.')));
+  for (const c of courses) {
+    const S = read(c.key), tot = S.tot || {a: 0, r: 0}, acc = tot.a ? Math.round(100 * tot.r / tot.a) : null;
+    $('#classes').append(el('section', {class: 'card'},
+      el('div', {class: 'row'}, el('span', {class: 'tag'}, c.code), el('span', {class: 'small muted'}, c.term)),
+      el('h2', {}, c.name), el('p', {class: 'small muted'}, c.note),
+      c.book ? el('p', {class: 'small muted'}, 'Textbook: ' + c.book) : null,
+      el('div', {class: 'bar'}, el('i', {style: 'width:' + (c.lessons ? Math.round(100 * lessonsDone(S) / c.lessons) : 0) + '%'})),
+      el('p', {class: 'small muted'}, c.lessons ? `Lessons: ${lessonsDone(S)} of ${c.lessons} done` : 'Lessons: coming soon'),
+      el('div', {class: 'stats'}, stat(tot.a || 0, 'answered'), stat(acc == null ? '\u2014' : acc + '%', 'right'), stat(streak(S.days), 'day streak')),
+      el('div', {class: 'two'}, el('a', {class: 'btn primary', href: c.path}, 'Open'), el('a', {class: 'btn', href: c.path + '#plan'}, 'Syllabus plan'))));
+  }
+  function lessonsDone(S) { return Object.values(S.lessons || {}).filter(r => r && r.done).length; }
+  function stat(n, l) { return el('div', {class: 'stat'}, el('b', {}, String(n)), el('span', {}, l)); }
+  const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (!standalone && /iphone|ipad/i.test(navigator.userAgent)) $('#install').hidden = false;
+  const say = (m, ok) => { const e = $('#msg'); e.textContent = m; e.className = 'small ' + (ok ? 'ok' : 'err'); };
+  $('#copy').addEventListener('click', async () => {
+    const out = {app: 'syllabook', saved: new Date().toISOString(), data: {}};
+    for (const c of courses) { try { const v = localStorage.getItem(c.key); if (v) out.data[c.key] = JSON.parse(v); } catch (e) {} }
+    const text = JSON.stringify(out); $('#box').value = text;
+    try { await navigator.clipboard.writeText(text); say('Copied. Paste it into Notes to keep it.', true); }
+    catch (e) { $('#box').select(); say('Select the text in the box and copy it.', true); }
+  });
+  $('#restore').addEventListener('click', () => {
+    try {
+      const o = JSON.parse($('#box').value);
+      if (!['syllabook', 'study-bench'].includes(o.app) || !o.data) throw new Error('not a backup');
+      const keys = courses.map(c => c.key); let n = 0;
+      for (const [k, v] of Object.entries(o.data)) if (keys.includes(k)) { localStorage.setItem(k, JSON.stringify(v)); n++; }
+      say(`Restored progress for ${n} class${n === 1 ? '' : 'es'}. Reopen a class to see it.`, true); setTimeout(() => location.reload(), 900);
+    } catch (e) { say('That text is not a Syllabook backup. Copy it again from the original phone.', false); }
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  $('#ver').textContent = 'Syllabook \u00b7 build 20261222-062949';
+})();
+</script>
+</body>
+</html>

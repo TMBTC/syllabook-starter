@@ -1,0 +1,9 @@
+# Never commit book text or the books themselves
+*.pdf
+*.epub
+pages.json
+book/
+books/
+*.tmp
+node_modules/
+__pycache__/

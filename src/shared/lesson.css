@@ -1,0 +1,25 @@
+.rule{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ltext{font-size:18px;line-height:1.55}
+ol.steps.lsteps{list-style:none;padding:0;margin:0;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+ol.steps.lsteps>li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 46px;position:relative;display:block}
+ol.steps.lsteps>li::before{content:counter(s);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.nav{display:flex;gap:10px}.nav .btn{flex:1}
+.bad-text{color:var(--bad)}.ok-text{color:var(--good)}
+.recap{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.diagram svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details>summary{cursor:pointer;font-weight:600;min-height:32px}
+.btn[disabled]{opacity:.55;cursor:default}
+
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;line-height:1.15;font-size:.92em}
+.frac>.num{padding:0 .25em .1em;border-bottom:.09em solid currentColor}
+.frac>.den{padding:.1em .25em 0}
+ol.steps.lsteps>li{padding:14px 14px 12px 50px}
+ol.steps.lsteps>li::before{top:14px}
+ol.steps.lsteps>li.goal{border-left:5px solid var(--accent)}
+ol.steps.lsteps>li.chk{border-left:5px solid var(--good)}
+ol.steps.lsteps>li.chk::before{background:var(--good)}
+.act{display:block;font-weight:600;font-size:17px;line-height:1.4}
+.eqbox{margin:10px 0 4px;padding:12px 10px;background:var(--tag);border-radius:10px;text-align:center;font-family:var(--display);font-size:clamp(20px,6.2vw,27px);line-height:1.5;overflow-x:auto}
+.whyrow{display:flex;gap:8px;align-items:flex-start;margin-top:8px;color:var(--muted);font-size:15px;line-height:1.45}
+.whytag{flex:none;margin-top:2px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;font-family:var(--mono);color:var(--accent);text-transform:uppercase}
+.qtext .frac,.eqn .frac{font-size:.95em}

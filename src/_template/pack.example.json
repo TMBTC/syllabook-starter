@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "code": "SAMPLE 101",
+    "name": "Sample Class: The Water Cycle",
+    "short": "Sample class",
+    "term": "Fall 2099",
+    "unit": "Chapter",
+    "key": "sample.v1",
+    "book": "A Made-Up Textbook, 1st ed. (sample data, not a real book)",
+    "start": "2099-08-24",
+    "note": "A tiny example class showing every part of a class pack."
+  },
+  "units": {
+    "1": "How water moves",
+    "2": "Weather and climate"
+  },
+  "Q": [
+    {
+      "ch": 1,
+      "pg": 12,
+      "q": "What is evaporation?",
+      "a": "Liquid water turning into water vapor",
+      "d": [
+        "Water vapor turning into liquid",
+        "Water soaking into soil",
+        "Ice turning into snow"
+      ],
+      "why": "Heat gives water molecules enough energy to leave the liquid.",
+      "ex": ""
+    },
+    {
+      "ch": 1,
+      "pg": 13,
+      "q": "Which process forms clouds?",
+      "a": "Condensation",
+      "d": [
+        "Evaporation",
+        "Erosion",
+        "Precipitation"
+      ],
+      "why": "Vapor cools and turns back into tiny droplets.",
+      "ex": ""
+    },
+    {
+      "ch": 2,
+      "pg": 30,
+      "q": "Weather is best described as:",
+      "a": "Conditions in the atmosphere over a short time",
+      "d": [
+        "Average conditions over decades",
+        "The shape of the land",
+        "The amount of ocean"
+      ],
+      "why": "Climate is the long-term average; weather is short-term.",
+      "ex": ""
+    }
+  ],
+  "F": [
+    {
+      "ch": 1,
+      "pg": 12,
+      "t": "Evaporation",
+      "d": "Liquid water turning into water vapor."
+    },
+    {
+      "ch": 1,
+      "pg": 13,
+      "t": "Condensation",
+      "d": "Water vapor cooling into liquid droplets."
+    }
+  ],
+  "TEACH": [
+    {
+      "id": "t1",
+      "ch": 1,
+      "topic": "Explain the water cycle",
+      "friend": "Your friend asks: “Where does rain come from?”",
+      "points": [
+        {
+          "t": "Water evaporates into vapor",
+          "kw": [
+            "evaporat",
+            "vapor"
+          ],
+          "pg": 12
+        },
+        {
+          "t": "Vapor condenses into clouds",
+          "kw": [
+            "condens",
+            "cloud"
+          ],
+          "pg": 13
+        },
+        {
+          "t": "Water falls as precipitation",
+          "kw": [
+            "rain",
+            "snow",
+            "precipitat"
+          ],
+          "pg": 14
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "s-1.1",
+      "ch": 1,
+      "group": "Chapter 1: How water moves",
+      "tag": "Ch 1",
+      "title": "The water cycle",
+      "mins": 5,
+      "goal": "Name the stages of the water cycle in order.",
+      "blocks": [
+        {
+          "t": "text",
+          "h": "Water is always moving",
+          "p": [
+            "Water moves between the ocean, the air and the land in a loop called the water cycle."
+          ],
+          "pg": 12,
+          "ex": ""
+        },
+        {
+          "t": "rule",
+          "h": "Evaporation",
+          "p": "Heat turns liquid water into water vapor.",
+          "pg": 12,
+          "ex": ""
+        },
+        {
+          "t": "visual",
+          "kind": "cycle",
+          "cap": "A class can add its own pictures: define DIAGRAMS.cycle in app.js. Without one, the lesson shows a note instead."
+        },
+        {
+          "t": "try",
+          "q": "Which process forms clouds?",
+          "a": "Condensation",
+          "d": [
+            {
+              "t": "Evaporation",
+              "why": "that turns liquid into vapor"
+            },
+            {
+              "t": "Erosion",
+              "why": "that wears away rock"
+            },
+            {
+              "t": "Precipitation",
+              "why": "that is falling water"
+            }
+          ],
+          "why": "Vapor cools and condenses into droplets."
+        },
+        {
+          "t": "mistakes",
+          "items": [
+            [
+              "Thinking clouds are water vapor.",
+              "Clouds are tiny liquid droplets. Vapor is invisible."
+            ]
+          ]
+        },
+        {
+          "t": "recap",
+          "items": [
+            "Evaporation: liquid to vapor.",
+            "Condensation: vapor to liquid droplets."
+          ]
+        }
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "ch": [
+        1
+      ],
+      "topic": "How water moves",
+      "due": "2099-09-01"
+    },
+    {
+      "ch": [
+        2
+      ],
+      "topic": "Weather and climate",
+      "due": "2099-09-08",
+      "exam": 1
+    }
+  ],
+  "exams": {
+    "1": {
+      "ch": [
+        1,
+        2
+      ],
+      "date": "2099-09-09"
+    }
+  },
+  "notes": [
+    {
+      "h": "How you are graded",
+      "t": "Replace this with the grading breakdown and policies from the syllabus."
+    },
+    {
+      "h": "Check this date",
+      "t": "Flag any syllabus problem here, such as a date that falls on the wrong weekday.",
+      "warn": true
+    }
+  ]
+}
