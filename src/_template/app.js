@@ -47,8 +47,7 @@ let ui = {view: 'home', sub: null};
 const root = $('#app');
 function go(view, sub) { ui = {view, sub: sub || null}; window.scrollTo(0, 0); render(); }
 function render() {
-  root.replaceChildren();
-  root.append(({home: vHome, learn: vLearn, gate: vGate, quiz: vQuiz, cards: vCards, plan: vPlan, teach: vTeach})[ui.view]());
+  root.replaceChildren(({home: vHome, learn: vLearn, gate: vGate, quiz: vQuiz, cards: vCards, plan: vPlan, teach: vTeach})[ui.view]());   // build first, then swap
   const cur = ({cards: 'quiz', gate: 'quiz'})[ui.view] || ui.view;
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.v === cur ? 'page' : 'false'));
   try { window.claude?.hot?.snapshot(() => ({view: ui.view})); } catch (e) {}
